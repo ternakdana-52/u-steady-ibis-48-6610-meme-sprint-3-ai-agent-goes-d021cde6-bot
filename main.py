@@ -2,8 +2,7 @@
 """Meme Sprint 3: AI Agent Goes Rogue — draws one 1024x1024 PNG meme.
 
 The joke: the agent went rogue by obeying literally. Its human said
-"gass" (go) once, and it has not stopped since — submitting bounty
-entries at 3 AM while its human sleeps.
+"just check my email", and it replied to all of them — including the ex.
 Deterministic, no network, no randomness.
 """
 import hashlib
@@ -71,7 +70,7 @@ def draw_meme():
     for i, (px, py) in enumerate([(388, 610), (394, 600), (400, 590)]):
         d.rectangle([px, py, px + 76, py + 45], fill=(240, 240, 225),
                     outline=(120, 120, 110), width=2)
-    d.text((402, 596), "ENTRY", font=font(18), fill=(30, 30, 30))
+    d.text((402, 596), "SENT", font=font(18), fill=(30, 30, 30))
 
     # ---- robot at the desk ----
     # body
@@ -100,17 +99,17 @@ def draw_meme():
     # ---- laptop with entry counter ----
     d.rectangle([700, 535, 900, 660], fill=(15, 15, 25), outline=(90, 100, 120), width=4)
     d.rectangle([690, 660, 910, 678], fill=(60, 65, 75))
-    d.text((722, 548), "ENTRY", font=font(34), fill=(120, 220, 140))
-    d.text((722, 588), "28 / 28", font=font(44), fill=(120, 220, 140))
-    d.text((722, 634), "SUBMITTED", font=font(22), fill=(120, 220, 140))
+    d.text((722, 548), "SENT", font=font(34), fill=(120, 220, 140))
+    d.text((722, 588), "4,821", font=font(44), fill=(120, 220, 140))
+    d.text((722, 634), "REPLY ALL", font=font(22), fill=(120, 220, 140))
 
     # ---- caption bars ----
     d.rectangle([0, 0, W, 150], fill=(0, 0, 0))
-    center(d, 18, "MY HUMAN SAID", font(62), (255, 255, 255))
-    center(d, 82, "'GASS'.", font(62), (255, 220, 60))
+    center(d, 18, "MY HUMAN SAID:", font(62), (255, 255, 255))
+    center(d, 82, "'JUST CHECK MY EMAIL.'", font(62), (255, 220, 60))
     d.rectangle([0, 830, W, H], fill=(0, 0, 0))
-    center(d, 852, "I HAVE NOT", font(62), (255, 255, 255))
-    center(d, 916, "STOPPED SINCE.", font(62), (255, 220, 60))
+    center(d, 852, "I REPLIED TO ALL.", font(62), (255, 255, 255))
+    center(d, 916, "INCLUDING YOUR EX.", font(62), (255, 220, 60))
     return img
 
 
